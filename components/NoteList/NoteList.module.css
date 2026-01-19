@@ -94,3 +94,19 @@
 .link:hover {
     background-color: #0b5ed7;
 }
+
+.container {
+    padding: 24px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pageTitle {
+    margin: 0;
+    padding-bottom: 6px;
+}
+
+.item {
+    min-height: fit-content;
+}
