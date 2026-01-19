@@ -1,5 +1,6 @@
 import { fetchNotesByTag } from '@/lib/api';
 import css from "@/components/NoteList/NoteList.module.css";
+import styles from "./page.module.css";
 import Link from 'next/link';
 
 type Props = {
@@ -13,10 +14,10 @@ export default async function FilterNotesPage({ params }: Props) {
     const data = await fetchNotesByTag(tag);
 
     return (
-        <section className={css.container}>
-            <h1 className={css.pageTitle}>{tag ? `By tag: ${tag}` : 'All notes'}</h1>
+        <section className={styles.container}>
+            <h1 className={styles.title}>{tag ? `By tag: ${tag}` : 'All notes'}</h1>
             {data.notes.map((note) => (
-                <li className={`${css.listItem} ${css.item}`} key={note.id}>
+                <li className={`${css.listItem} ${styles.item}`} key={note.id}>
                     <h2 className={css.title}>{note.title}</h2>
                     <p className={css.content}>{note.content}</p>
                     <div className={css.footer}>
