@@ -16,6 +16,7 @@ export default function NotePreview({ noteId }: Props) {
   const { data: note, isLoading, error } = useQuery({
     queryKey: ['note', noteId],
     queryFn: () => fetchNoteById(noteId),
+    refetchOnMount: false,
   });
 
   if (isLoading) {

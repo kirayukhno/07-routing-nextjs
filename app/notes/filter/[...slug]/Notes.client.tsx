@@ -1,27 +1,31 @@
 'use client';
 
-import css from "@/app/notes/page.module.css";
+import css from "./page.module.css";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { Toaster } from 'react-hot-toast';
 import { fetchNotes } from "@/lib/api";
 import { useState } from "react";
 import { useDebouncedCallback } from "use-debounce";
-import Link from "next/link";
 
 import NoteList from "@/components/NoteList/NoteList";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import Pagination from "@/components/Pagination/Pagination";
 import Modal from "@/components/Modal/Modal";
 import { NoteForm } from "@/components/NoteForm/NoteForm";
+import { NoteTag } from "@/types/note";
 
-export default function NotesClient() {
+type NotesClientProps = {
+    tag?: NoteTag;
+};
+
+export default function NotesClient({tag}:NotesClientProps) {
     const [search, setSearch] = useState("");
     const [page, setPage] = useState(1);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     const { data } = useQuery({
-        queryKey: ["notes", search, page],
-        queryFn: () => fetchNotes(search, page),
+        queryKey: ["notes", search, page, tag],
+        queryFn: () => fetchNotes(search, page, 12, tag),
         placeholderData: keepPreviousData,
     });
 
@@ -36,6 +40,7 @@ export default function NotesClient() {
     return (
         <div className={css.app}>
             <header className={css.toolbar}>
+
                 <SearchBox onChange={debouncedSearch} />
                 {data && (
                     <Pagination
@@ -45,7 +50,6 @@ export default function NotesClient() {
                     />
                 )}
                 <div className={css.panel} >
-                    <Link className={`${css.button} ${css.filter}`} href="/notes/filter/all">Filter by Tag</Link>
                     <button className={css.button} onClick={() => setIsModalOpen(true)}>Create note +</button>
                 </div>
                 

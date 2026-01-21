@@ -31,19 +31,6 @@ export const fetchNotes = async (search: string, page: number, perPage = 12, tag
     return response.data;
 };
 
-export const fetchNotesByTag = async (tag?: string): Promise<FetchNotesResponse> => {
-    const response = await axios.get<FetchNotesResponse>(
-        "/notes",
-        {
-            params: {
-                tag,
-            },
-        }
-    );
-    
-    return response.data;
-}
-
 export const fetchNoteById = async (id: string): Promise<Note> => {
   const response = await axios.get<Note>(`/notes/${id}`);
   return response.data;
